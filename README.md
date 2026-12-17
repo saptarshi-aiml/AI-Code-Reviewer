@@ -1,42 +1,39 @@
 # AI Code Reviewer
 
-A developer-focused, full-stack **AI Code Reviewer** web application built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Monaco Editor**, and the **Google Gemini SDK (`@google/genai`)**.
+An AI-powered static analysis, security auditing, and automated refactoring workspace built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Google Gemini**.
 
-It analyzes source code for bugs, security vulnerabilities, performance bottlenecks, and maintainability issues—returning structured quality scores, line-level findings, and a refactored diff with one-click copy and Markdown export.
+<!-- Preview Screenshot: Drop a screenshot at ./public/preview.png and uncomment the line below to display it:
+![AI Code Reviewer Workspace](./public/preview.png)
+-->
 
 ## Key Features
 
-- **Developer Split-Pane Workspace:** Dark-themed UI with crisp monospace typography (`JetBrains Mono`), subtle cyan/emerald accents, and keyboard shortcut support (`Ctrl/Cmd + Enter` to run a review).
-- **Monaco Code Editor:** Syntax-highlighted editor with line numbers supporting **Python**, **JavaScript**, **TypeScript**, **C++**, **Java**, and **Go**.
-- **File Upload & One-Click Buggy Presets:** Upload `.py`, `.js`, `.ts`, `.cpp`, `.java`, or `.go` files directly, or test immediately with 3 built-in presets:
-  - SQL Injection & Weak Auth (`Python`)
-  - Heap Buffer Overflow & Use-After-Free (`C++`)
-  - Async TOCTOU Race Condition (`JavaScript`)
-- **Configurable Review Focus:** Toggle **Bugs**, **Security**, **Performance**, and **Code Style** before running analysis.
-- **Structured AI Backend (`/api/review`):**
-  - Powered by `@google/genai` (`gemini-2.5-flash`) with strict JSON schema output.
-  - Supports server-side `GEMINI_API_KEY` or a user-supplied key via the **Settings** modal (`localStorage` + `x-gemini-api-key` header).
-  - Includes a realistic **Demo Mode** fallback when no API key is configured so visitors can test the app immediately.
-- **Interactive Results Dashboard:**
-  - **Overall Quality Score (0–100)** SVG progress ring + category breakdown (*Security*, *Reliability*, *Performance*, *Maintainability*).
-  - **Filterable Findings:** Filter by `Critical`, `Warning`, or `Suggestion`, with clickable line-number links that jump directly to the corresponding line in Monaco.
-  - **Unified & Side-by-Side Diff Viewer:** Inspect refactored code changes and copy the fixed code in one click.
-  - **History Drawer & Markdown Export:** Reviews are saved locally in `localStorage` and can be exported as clean `.md` reports.
+- **Split-Pane Developer Workspace:** Clean dark-mode interface featuring a syntax-highlighted **Monaco Editor** (`@monaco-editor/react`), line numbers, `Ctrl/Cmd + Enter` run shortcut, multi-language support (**Python**, **JavaScript**, **TypeScript**, **C++**, **Java**, **Go**), and direct file upload (`.py`, `.js`, `.ts`, `.cpp`, `.java`, `.go`).
+- **Built-In Sample Buggy Code Presets:** Test the reviewer in one click with realistic vulnerable/buggy snippets:
+  - **SQL Injection (Python):** Unsafe query interpolation & plaintext password comparison.
+  - **Memory & Bounds Bug (C++):** Heap buffer overflow, use-after-free, and memory leak.
+  - **Async Race Condition (JavaScript):** TOCTOU concurrent balance mutation & unhandled rejections.
+- **Customizable Review Focus Toggles:** Filter analysis priorities across **Bugs**, **Security**, **Performance**, and **Code Style**.
+- **0–100 Quality Score Ring:** Visual SVG progress ring paired with category score breakdowns for **Security**, **Reliability**, **Performance**, and **Maintainability**.
+- **Categorized Findings:** Filterable issue cards grouped by severity (`Critical`, `Warning`, `Suggestion`) with clickable line-number jump links, clear explanations, and **"Why it matters"** context.
+- **Refactored Code Diff View:** Inspect changes in **Unified Diff**, **Side-by-Side Diff**, or **Fixed Code** mode with a one-click **Copy Fixed Code** button.
+- **Demo Mode & Flexible Gemini API Key Support:** Works out of the box in **Demo Mode** with no configuration required, or uses Google Gemini (`gemini-2.5-flash`) via `GEMINI_API_KEY` in `.env.local` or a user-supplied key entered in the in-app **API Key / Demo** modal.
+- **Local Review History & Markdown Export:** Automatically saves past reviews in `localStorage` via a collapsible **History** drawer and exports any review as a clean `.md` report.
 
 ## Tech Stack
 
-- **Framework:** Next.js 15 (App Router)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS v4
-- **Editor:** `@monaco-editor/react`
-- **AI SDK:** `@google/genai`
-- **Diffing & Icons:** `diff`, `lucide-react`
+- **Framework:** Next.js (`^15.3.0`, App Router) & React (`^19.0.0`)
+- **Language:** TypeScript (`^5.8.2`)
+- **Styling:** Tailwind CSS (`^4.1.3`) & `@tailwindcss/postcss`
+- **Code Editor:** `@monaco-editor/react` (`^4.7.0`)
+- **AI SDK:** `@google/genai` (`^1.0.0`)
+- **Diffing & Icons:** `diff` (`^7.0.0`), `lucide-react` (`^0.487.0`)
 
-## Local Setup
+## Getting Started
 
-1. **Clone the repository and navigate into the app directory:**
+1. **Clone the repository:**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/saptarshi-aiml/AI-Code-Reviewer.git
    cd AI-Code-Reviewer
    ```
 
@@ -53,7 +50,7 @@ It analyzes source code for bugs, security vulnerabilities, performance bottlene
    ```env
    GEMINI_API_KEY=your_api_key_here
    ```
-   > **Note:** If `GEMINI_API_KEY` is omitted, the app automatically runs in **Demo Mode**, or users can enter their own Gemini API key in the in-app **Settings** modal.
+   > **Note:** Leaving `GEMINI_API_KEY` unset enables **Demo Mode** automatically. You can also provide your own Gemini API key directly in the app's **Settings** modal.
 
 4. **Start the development server:**
    ```bash
@@ -61,8 +58,6 @@ It analyzes source code for bugs, security vulnerabilities, performance bottlene
    ```
    Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-5. **Production build:**
-   ```bash
-   npm run build
-   npm start
-   ```
+## License
+
+This project is licensed under the **MIT License** — © [Saptarshi Das](https://github.com/saptarshi-aiml).
